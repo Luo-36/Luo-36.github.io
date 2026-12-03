@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8" />
+    <title>Jwt的介绍与使用 | Luoのblog</title>
+    <meta name="author" content="Luo-36" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+
+<script src="https://s4.zstatic.net/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/KaTeX/0.16.9/katex.min.css" />
+<script src="/js/lib/math.js"></script>
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING...</h2>
+                    <!-- <p>加载过慢请开启缓存 浏览器默认开启</p> -->
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>LUOのBLOG</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;LUOのBLOG</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>Jwt的介绍与使用</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/3
+        </span>
+        
+        <span class="category">
+            <a href="/categories/back-end/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                back-end
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/Java/" style="color: #ff7d73">
+                    Java
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <h1 id="为什么用-JWT（Json-Web-Token）"><a href="#为什么用-JWT（Json-Web-Token）" class="headerlink" title="为什么用 JWT（Json Web Token）"></a>为什么用 JWT（Json Web Token）</h1><p>前后端分离项目中，Session 认证比较麻烦：服务端要维护会话，多机部署还要做会话共享。JWT 实现无状态认证，服务端不用保存登录记录，依靠 Token 本身完成身份校验。</p>
+<p>一个重点误区：JWT 不是加密的。载荷只是 Base64 编码，可以直接解码查看；签名只用来校验内容有没有被篡改，不能保护隐私。密码、手机号这类敏感信息，不要放进 JWT。</p>
+<h2 id="一、JWT-结构"><a href="#一、JWT-结构" class="headerlink" title="一、JWT 结构"></a>一、JWT 结构</h2><p>一条 JWT 由三部分用 <code>.</code> 拼接：<code>Header.Payload.Signature</code></p>
+<ol>
+<li><strong>Header 头部</strong><br>记录签名算法（如 HS256）和 Token 类型，编码后保存。</li>
+<li><strong>Payload 载荷</strong><br>存放数据，分为标准声明和自定义声明：</li>
+</ol>
+<ul>
+<li><code>sub</code>：主体，代表这个 Token 属于谁，一般放用户唯一 ID（类似学号）；</li>
+<li><code>iat</code>：签发时间；</li>
+<li><code>exp</code>：过期时间；</li>
+<li>自定义声明：自己额外添加的信息，例如 <code>username</code>。</li>
+</ul>
+<blockquote>
+<p>补充：<code>sub</code> 和自定义 <code>claim</code> 底层都是键值对，能力一样，区别只是规范语义。<code>sub</code> 是大家约定好用来标识主体的字段。</p>
+</blockquote>
+<ol start="3">
+<li><strong>Signature 签名</strong><br>把编码后的 Header、Payload 和密钥一起计算得到签名。校验时，后端用同一密钥重新计算签名，对比不一致就判定内容被篡改。</li>
+</ol>
+<p>流程：用户登录校验通过 → 后端生成 JWT 返回前端 → 后续请求前端携带 Token → 后端验签、解析身份，放行合法请求。</p>
+<h2 id="二、引入依赖（jjwt-0-11-5）"><a href="#二、引入依赖（jjwt-0-11-5）" class="headerlink" title="二、引入依赖（jjwt 0.11.5）"></a>二、引入依赖（jjwt 0.11.5）</h2><figure class="highlight xml"><table><tr><td class="code"><pre><span class="line"><span class="comment">&lt;!-- JWT 核心 API --&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>io.jsonwebtoken<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>jjwt-api<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">version</span>&gt;</span>0.11.5<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line"><span class="comment">&lt;!-- 运行实现包 --&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>io.jsonwebtoken<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>jjwt-impl<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">version</span>&gt;</span>0.11.5<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">scope</span>&gt;</span>runtime<span class="tag">&lt;/<span class="name">scope</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line"><span class="comment">&lt;!-- JSON 序列化 --&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>io.jsonwebtoken<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>jjwt-jackson<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">version</span>&gt;</span>0.11.5<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">scope</span>&gt;</span>runtime<span class="tag">&lt;/<span class="name">scope</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="三、配置参数"><a href="#三、配置参数" class="headerlink" title="三、配置参数"></a>三、配置参数</h2><p><code>application.yml</code></p>
+<figure class="highlight dts"><table><tr><td class="code"><pre><span class="line"><span class="symbol">jwt:</span></span><br><span class="line"><span class="symbol">  secret:</span> <span class="string">&quot;my-super-secret-key-for-luochat-app-2024&quot;</span></span><br><span class="line"><span class="symbol">  expiration:</span> <span class="number">86400000</span> <span class="meta"># 24小时，单位毫秒</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>注意：HS256 要求密钥至少 32 字节，密钥太短会抛出异常。</p>
+</blockquote>
+<h2 id="四、jjwt-基础-API-与工具类"><a href="#四、jjwt-基础-API-与工具类" class="headerlink" title="四、jjwt 基础 API 与工具类"></a>四、jjwt 基础 API 与工具类</h2><p>API 简要说明：</p>
+<ul>
+<li><code>Jwts.builder()</code>：构造 Token<ul>
+<li><code>.subject()</code>：设置 <code>sub</code>（用户唯一标识）</li>
+<li><code>.claim()</code>：添加自定义字段</li>
+<li><code>.issuedAt()</code>：签发时间</li>
+<li><code>.expiration()</code>：过期时间</li>
+<li><code>.signWith()</code>：密钥签名</li>
+<li><code>.compact()</code>：生成 Token 字符串</li>
+</ul>
+</li>
+<li><code>Jwts.parser()</code>：解析校验 Token<ul>
+<li><code>.verifyWith()</code>：指定密钥验签</li>
+<li><code>.parseSignedClaims()</code>：自动校验签名、过期时间</li>
+<li><code>.getPayload()</code>：取出载荷数据</li>
+</ul>
+</li>
+</ul>
+<p><code>JwtUtil</code> 工具类：</p>
+<figure class="highlight typescript"><table><tr><td class="code"><pre><span class="line">package com.<span class="property">example</span>.<span class="property">demo</span>.<span class="property">util</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> io.<span class="property">jsonwebtoken</span>.<span class="property">Claims</span>;</span><br><span class="line"><span class="keyword">import</span> io.<span class="property">jsonwebtoken</span>.<span class="property">Jwts</span>;</span><br><span class="line"><span class="keyword">import</span> io.<span class="property">jsonwebtoken</span>.<span class="property">security</span>.<span class="property">Keys</span>;</span><br><span class="line"><span class="keyword">import</span> org.<span class="property">springframework</span>.<span class="property">beans</span>.<span class="property">factory</span>.<span class="property">annotation</span>.<span class="property">Value</span>;</span><br><span class="line"><span class="keyword">import</span> org.<span class="property">springframework</span>.<span class="property">stereotype</span>.<span class="property">Component</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> javax.<span class="property">crypto</span>.<span class="property">SecretKey</span>;</span><br><span class="line"><span class="keyword">import</span> java.<span class="property">nio</span>.<span class="property">charset</span>.<span class="property">StandardCharsets</span>;</span><br><span class="line"><span class="keyword">import</span> java.<span class="property">util</span>.<span class="property">Date</span>;</span><br><span class="line"></span><br><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">JwtUtil</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Value</span>(<span class="string">&quot;$&#123;jwt.secret&#125;&quot;</span>)</span><br><span class="line">    <span class="keyword">private</span> <span class="title class_">String</span> secret;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Value</span>(<span class="string">&quot;$&#123;jwt.expiration&#125;&quot;</span>)</span><br><span class="line">    <span class="keyword">private</span> long expiration;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> <span class="title class_">SecretKey</span> <span class="title function_">getKey</span>(<span class="params"></span>) &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="title class_">Keys</span>.<span class="title function_">hmacShaKeyFor</span>(secret.<span class="title function_">getBytes</span>(<span class="title class_">StandardCharsets</span>.<span class="property">UTF_8</span>));</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">/**</span></span><br><span class="line"><span class="comment">     * 生成 token</span></span><br><span class="line"><span class="comment">     */</span></span><br><span class="line">    <span class="keyword">public</span> <span class="title class_">String</span> <span class="title function_">generateToken</span>(<span class="params"><span class="title class_">Long</span> userId, <span class="title class_">String</span> username</span>) &#123;</span><br><span class="line">        <span class="title class_">Date</span> now = <span class="keyword">new</span> <span class="title class_">Date</span>();</span><br><span class="line">        <span class="keyword">return</span> <span class="title class_">Jwts</span>.<span class="title function_">builder</span>()</span><br><span class="line">                .<span class="title function_">subject</span>(<span class="title class_">String</span>.<span class="title function_">valueOf</span>(userId))</span><br><span class="line">                .<span class="title function_">claim</span>(<span class="string">&quot;username&quot;</span>, username)</span><br><span class="line">                .<span class="title function_">issuedAt</span>(now)</span><br><span class="line">                .<span class="title function_">expiration</span>(<span class="keyword">new</span> <span class="title class_">Date</span>(now.<span class="title function_">getTime</span>() + expiration))</span><br><span class="line">                .<span class="title function_">signWith</span>(<span class="title function_">getKey</span>())</span><br><span class="line">                .<span class="title function_">compact</span>();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">/**</span></span><br><span class="line"><span class="comment">     * 解析并验签</span></span><br><span class="line"><span class="comment">     */</span></span><br><span class="line">    <span class="keyword">public</span> <span class="title class_">Claims</span> <span class="title function_">parseToken</span>(<span class="params"><span class="title class_">String</span> token</span>) &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="title class_">Jwts</span>.<span class="title function_">parser</span>()</span><br><span class="line">                .<span class="title function_">verifyWith</span>(<span class="title function_">getKey</span>())</span><br><span class="line">                .<span class="title function_">build</span>()</span><br><span class="line">                .<span class="title function_">parseSignedClaims</span>(token)</span><br><span class="line">                .<span class="title function_">getPayload</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>JWT 的核心就是把身份信息放进 Token，依靠签名防篡改，服务端不用维护会话。流程：登录生成 Token → 前端携带 Token 请求 → 后端验签拿到用户身份。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2025 - 2026 Luoのblog
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Luo-36
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
