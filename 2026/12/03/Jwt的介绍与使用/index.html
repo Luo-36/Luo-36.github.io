@@ -181,7 +181,7 @@
             
             <span class="tag">
                 
-                <a href="/tags/Java/" style="color: #00a596">
+                <a href="/tags/Java/" style="color: #ff7d73">
                     Java
                 </a>
             </span>
@@ -191,7 +191,8 @@
     </div>
     
     <div class="content" v-pre>
-        <h1 id="为什么用-JWT-Json-Web-Token"><a href="#为什么用-JWT-Json-Web-Token" class="headerlink" title="为什么用 JWT(Json Web Token)"></a>为什么用 JWT(Json Web Token)</h1><p>前后端分离项目中，Session 认证比较麻烦：服务端要维护会话，多机部署还要做会话共享。JWT 实现无状态认证，服务端不用保存登录记录，依靠 Token 本身完成身份校验。</p>
+        <h1 id="为什么用-JWT"><a href="#为什么用-JWT" class="headerlink" title="为什么用 JWT"></a>为什么用 JWT</h1><p>Jwt，即 Json web token。就是一个经过base64编码的、自带用户信息的“身份令牌”，服务端不用存 Session，直接验签即可认证。</p>
+<p>前后端分离项目中，Session 认证比较麻烦：服务端要维护会话，多机部署还要做会话共享。JWT 实现无状态认证，服务端不用保存登录记录，依靠 Token 本身完成身份校验。</p>
 <p>一个重点误区：JWT 不是加密的。载荷只是 Base64 编码，可以直接解码查看；签名只用来校验内容有没有被篡改，不能保护隐私。密码、手机号这类敏感信息，不要放进 JWT。</p>
 <h2 id="一、JWT-结构"><a href="#一、JWT-结构" class="headerlink" title="一、JWT 结构"></a>一、JWT 结构</h2><p>一条 JWT 由三部分用 <code>.</code> 拼接：<code>Header.Payload.Signature</code></p>
 <ol>
