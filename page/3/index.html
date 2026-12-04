@@ -177,13 +177,14 @@
     <div id="home-posts">
         <%
     let posts = site.posts,
-        current = (page.current - 1) * config.index_generator.per_page;
+    per_page = config.index_generator?.per_page || 5, 
+    current = (page.current - 1) * per_page;
     posts.data.sort((a, b) => {
         let x = a.pinned ?? 0,
             y = b.pinned ?? 0;
         return x === y ? b.date - a.date : y - x;
     });
-    posts = posts.slice(current, config.index_generator.per_page + current);
+    posts = posts.slice(current, per_page + current);
 %>
 <% posts.forEach((post) => { %>
 <div class="post">
@@ -221,11 +222,14 @@
     <div class="description">
         <div class="content" v-pre>
             <% if (typeof post.description !== "undefined") { %>
+            <!-- 优先显示文章自定义description -->
             <%- markdown(post.description) %>
             <% } else if (post.excerpt) { %>
+            <!-- 其次显示<!-- more -->分割的摘要 -->
             <%- post.excerpt %>
             <% } else { %>
-            <%- post.content %>
+            <!-- 最后强制截断全文（取前200字符，避免显示全文） -->
+            <%- post.content.substring(0, 200) + '...' %>
             <% } %>
         </div>
     </div>
@@ -250,7 +254,6 @@
     <a href="<%- url_for(post.path) %>" class="go-post">阅读全文</a>
 </div>
 <% }); %>
-
         <div class="page-current">
     
     <a class="page-num" href="/page/2/">
